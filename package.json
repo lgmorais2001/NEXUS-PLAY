@@ -1,0 +1,13 @@
+{
+  "name": "plataforma-jogos",
+  "version": "1.0.0",
+  "description": "Plataforma sobre jogos de Ação, Terror, Aventura e Mais Famosos",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2"
+  }
+}

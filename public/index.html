@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS PLAY | Portal Gamer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- TELA DE LOGIN / CADASTRO -->
+  <div class="auth-screen" id="telaLogin">
+    <div class="auth-card">
+      <div class="auth-logo">
+        <span class="logo-icon">🎮</span>
+        <h1>NEXUS<span>PLAY</span></h1>
+      </div>
+      <p class="auth-subtitle">Faça login para acessar os jogos de Ação, Terror e Aventura</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab ativo" id="tabLogin" type="button">Entrar</button>
+        <button class="auth-tab" id="tabCadastro" type="button">Criar Conta</button>
+      </div>
+
+      <p class="auth-erro" id="authErro"></p>
+
+      <form id="formLogin">
+        <label>E-mail</label>
+        <input type="email" id="loginEmail" required placeholder="seu@email.com" />
+
+        <label>Senha</label>
+        <input type="password" id="loginSenha" required placeholder="••••••••" />
+
+        <button type="submit" class="btn-neon btn-full">Entrar na Plataforma</button>
+        <p class="auth-dica">Conta de teste: <strong>admin@nexus.com</strong> / Senha: <strong>1234</strong></p>
+      </form>
+
+      <form id="formCadastro" style="display: none;">
+        <label>Nome / Nickname Gamer</label>
+        <input type="text" id="cadNome" required placeholder="Ex: PlayerOne" />
+
+        <label>E-mail</label>
+        <input type="email" id="cadEmail" required placeholder="seu@email.com" />
+
+        <label>Senha</label>
+        <input type="password" id="cadSenha" required placeholder="Crie uma senha" />
+
+        <button type="submit" class="btn-neon btn-full">Cadastrar e Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- PLATAFORMA PRINCIPAL -->
+  <div id="conteudoPlataforma" style="display: none;">
+    <header class="navbar">
+      <div class="container nav-content">
+        <div class="logo">
+          <span class="logo-icon">🎮</span>
+          <h1>NEXUS<span>PLAY</span></h1>
+        </div>
+
+        <div class="search-box">
+          <input type="text" id="campoBusca" placeholder="Buscar jogo por nome..." />
+        </div>
+
+        <div class="nav-acoes">
+          <span class="usuario-logado" id="nomeUsuarioLogado"></span>
+          <button class="btn-neon" id="btnAbrirCadastro" type="button">+ Publicar Jogo</button>
+          <button class="btn-sair" id="btnSair" type="button">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="container hero-content">
+        <span class="badge-destaque">🔥 EM ALTA NO MUNDO GAMER</span>
+        <h2>Explore os melhores jogos de <span class="texto-gradiente">Ação, Terror e Aventura</span></h2>
+        <p>Análises diretas, notas da comunidade e os títulos mais famosos do momento reunidos em um só lugar.</p>
+      </div>
+    </section>
+
+    <main class="container">
+      <div class="filtros-bar" id="filtrosCategoria">
+        <button class="filtro-btn ativo" data-filtro="todos" type="button">🎯 Todos</button>
+        <button class="filtro-btn" data-filtro="famosos" type="button">🔥 Mais Famosos</button>
+        <button class="filtro-btn" data-filtro="Ação" type="button">⚔️ Ação</button>
+        <button class="filtro-btn" data-filtro="Terror" type="button">👻 Terror</button>
+        <button class="filtro-btn" data-filtro="Aventura" type="button">🧭 Aventura</button>
+      </div>
+
+      <section class="grid-jogos" id="gridJogos"></section>
+    </main>
+
+    <!-- Modal de Leitura -->
+    <div class="modal-overlay" id="modalLeitura">
+      <div class="modal-box modal-artigo">
+        <button class="btn-fechar" id="fecharLeitura" type="button">&times;</button>
+        <img id="leituraImagem" src="" alt="Capa do jogo" />
+        <div class="modal-corpo">
+          <div class="modal-tags">
+            <span id="leituraCategoria" class="tag"></span>
+            <span id="leituraFamoso" class="tag tag-famoso" style="display:none;">🔥 Mais Famoso</span>
+            <span id="leituraNota" class="nota-badge"></span>
+          </div>
+          <h2 id="leituraTitulo"></h2>
+          <p class="plataforma-info">Plataformas: <strong id="leituraPlataforma"></strong></p>
+          <p id="leituraTexto" class="artigo-completo"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal de Cadastro -->
+    <div class="modal-overlay" id="modalCadastro">
+      <div class="modal-box">
+        <button class="btn-fechar" id="fecharCadastro" type="button">&times;</button>
+        <h2>Publicar Novo Jogo</h2>
+        <form id="formNovoJogo">
+          <label>Título do Jogo *</label>
+          <input type="text" id="titulo" required placeholder="Ex: Elden Ring" />
+
+          <div class="form-row">
+            <div>
+              <label>Categoria *</label>
+              <select id="categoria" required>
+                <option value="Ação">⚔️ Ação</option>
+                <option value="Terror">👻 Terror</option>
+                <option value="Aventura">🧭 Aventura</option>
+              </select>
+            </div>
+            <div>
+              <label>Nota (0 a 10)</label>
+              <input type="number" id="nota" step="0.1" min="0" max="10" value="9.0" />
+            </div>
+          </div>
+
+          <label>Plataformas</label>
+          <input type="text" id="plataforma" placeholder="Ex: PC, PS5, Xbox Series" />
+
+          <label>URL da Imagem de Capa</label>
+          <input type="url" id="imagem" placeholder="https://..." />
+
+          <label class="checkbox-label">
+            <input type="checkbox" id="famoso" />
+            Marcar como um dos "Mais Famosos" 🔥
+          </label>
+
+          <label>Resumo curto (aparece no card) *</label>
+          <textarea id="resumo" rows="2" required placeholder="Uma frase marcante sobre o jogo..."></textarea>
+
+          <label>Análise / Matéria Completa</label>
+          <textarea id="artigo" rows="4" placeholder="Escreva detalhes sobre jogabilidade, história e pontos fortes..."></textarea>
+
+          <button type="submit" class="btn-neon btn-full">Salvar Publicação</button>
+        </form>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <p>NEXUS PLAY &copy; 2026 — Plataforma de Jogos</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
